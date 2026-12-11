@@ -1,7 +1,7 @@
 import { readBuildManifest } from './build-material.js'
 
-export async function graphEdges() {
-  const manifest = await readBuildManifest()
+export async function graphEdges(manifestOrPromise) {
+  const manifest = manifestOrPromise ? await manifestOrPromise : await readBuildManifest()
   const root = manifest['audit-lab.html']
   if (!root) throw new Error('构建清单缺少取证入口')
 
@@ -23,4 +23,9 @@ export async function graphEdges() {
   }
   visit(root)
   return result
+}
+
+export function manifestSummary(manifest) {
+  const artifacts = new Set(Object.values(manifest).flatMap(entry => [entry.file, ...(entry.css ?? []), ...(entry.assets ?? [])]))
+  return Array.from(artifacts)
 }

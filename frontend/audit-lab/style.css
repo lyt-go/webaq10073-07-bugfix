@@ -13,3 +13,7 @@ caption { text-align: left; font-weight: 600; }
 th, td { border-bottom: 1px solid #e4ebf4; padding: 0.4rem; overflow-wrap: anywhere; }
 td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
 [role="status"] { min-height: 1.5em; }
+.pending-note { color: #9a5b00; font-weight: 600; }
+.hint { color: #567; font-size: 0.9rem; }
+#result p { margin: 0.35rem 0; }
+#result ul { margin: 0.2rem 0 0.4rem 1.1rem; padding: 0; }

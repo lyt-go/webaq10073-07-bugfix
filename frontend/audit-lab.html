@@ -25,10 +25,15 @@
         </form>
         <p id="capture-status" role="status"></p>
         <div id="result" aria-live="polite"></div>
-        <label>采集记录 <select id="evidence-select"></select></label>
+        <form id="resume-form">
+          <label>采集记录 <select id="evidence-select"></select></label>
+          <button type="submit">按原编号续办</button>
+          <button id="takeover-button" type="button" disabled>改领同一原编号下的新版证据</button>
+        </form>
+        <p id="resume-status" role="status"></p>
         <table>
-          <caption>该次操作的实际资源请求</caption>
-          <thead><tr><th scope="col">资源</th><th scope="col">发起方式</th><th scope="col">开始 ms</th><th scope="col">结束 ms</th><th scope="col">传输 B</th><th scope="col">响应体 B</th></tr></thead>
+          <caption>该次操作的实际资源请求（按采集轮次顺序）</caption>
+          <thead><tr><th scope="col">轮次</th><th scope="col">资源</th><th scope="col">发起方式</th><th scope="col">开始 ms</th><th scope="col">结束 ms</th><th scope="col">传输 B</th><th scope="col">响应体 B</th></tr></thead>
           <tbody id="resources"></tbody>
         </table>
       </section>
@@ -39,6 +44,7 @@
           <button>复核所选采集</button>
         </form>
         <p id="review-status" role="status"></p>
+        <p class="hint">材料未齐时复核只记「待补」，不会视为通过；补齐后重新复核同一笔采集即可签发。</p>
         <ul id="reviews"></ul>
       </section>
       <section id="reports" aria-labelledby="reports-heading">
